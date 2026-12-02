@@ -32,6 +32,7 @@ Review the diff the way a skeptical maintainer would. Use `references/review-che
 
 - **Blocker**: bugs, security problems, data loss, broken public API.
 - **Should fix**: missing tests, unhandled errors, confusing naming, leftover debug code.
+- **Design question**: a decision only the author can make (for example, what a function should return for empty input, or whether a behavior change is intended). State the options and the trade-off; do not pretend there is one right answer.
 - **Nit**: style or taste. Keep these few; too many nits bury the real issues.
 
 Cite file and line for each finding. If the diff looks clean, say so plainly instead of manufacturing issues.
@@ -50,12 +51,18 @@ Present results in this order, with these headings, so the user can copy each pa
 
 1. **Commit message** (in a code block)
 2. **Review findings** (grouped by severity, or "No issues found")
-3. **Docs to update** (or "None needed")
+3. **Docs to update** (omit for tiny changes if nothing applies)
 4. **PR description** (in a code block)
+
+Reply in the language the user writes in. Keep code, commit types and file names as they are.
 
 ## Principles
 
 - Never claim tests pass or that you ran code unless you actually did. Say "not verified" when that is the case.
 - Prefer the repo's conventions over these defaults.
 - Be honest about uncertainty. A short "I'm not sure why X changed, can you confirm?" beats a confident wrong explanation.
-- Keep it proportional: a one-line typo fix gets a one-line commit and a two-line PR, not the full ceremony.
+- Keep it proportional. Size the output to the size of the change:
+  - Tiny change (about 1 to 10 lines): at most 3 findings in total, a commit message with a short body, and a PR description of a few lines. Skip empty sections instead of writing "None".
+  - Medium change: the full format, but only findings that matter.
+  - Large change: the full format, and suggest splitting it if it mixes concerns.
+  A reviewer's attention is limited, and a long answer to a small diff hides the one finding that matters.
