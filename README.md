@@ -1,6 +1,6 @@
 # pr-ready
 
-A [Claude skill](https://claude.com/skills) that gets your code change ready to ship: commit message, self code review, docs check, and pull request description, in one pass.
+A [Claude skill](https://claude.com/skills) that gets your code change ready to ship: verdict, self code review, commit message, docs check, and pull request description, in one pass.
 
 > Español: see [README.es.md](README.es.md)
 
@@ -12,12 +12,19 @@ Good changes stall in review when nobody can tell what they do or why. `pr-ready
 
 Given a diff (or access to your repo), Claude will:
 
-1. Write a commit message that follows your repo's style, or Conventional Commits by default.
-2. Review the diff like a skeptical maintainer, with findings grouped as Blocker, Should fix, and Nit.
-3. Check whether the README, docs, docstrings or CHANGELOG need an update.
-4. Draft a clear PR description: what, why, how, testing, and notes for reviewers.
+1. Open with a one-line **verdict**: Ready, Ready after small fixes, or Not ready.
+2. Review the diff like a skeptical maintainer. Findings are grouped as **Blocker**, **Should fix**, **Design question** and **Nit**, capped at 5 and ordered by importance. A Blocker is only something certainly wrong in the diff itself.
+3. Write a commit message that follows your repo's style, or Conventional Commits by default.
+4. Check whether the README, docs, docstrings or CHANGELOG need an update.
+5. Draft a clear PR description: what, why, how, testing, and notes for reviewers.
 
-It stays honest: it will not claim tests pass unless they were run, and it asks when the "why" is unclear.
+It stays honest: it will not claim tests pass unless they were run, it will not invent *why* a change was made (it leaves a placeholder and asks), and when a change should not ship it writes the commit and PR only for the corrected version.
+
+Other behaviors:
+
+- Suggests splitting a change that mixes unrelated things.
+- Flags accidental damage in a diff, such as escaped characters or unrelated formatting changes.
+- Answers in the language you write in. Commits follow the language of your repo's `git log` when it can see it; otherwise it uses your language and says so.
 
 ## Install
 
@@ -37,7 +44,7 @@ Just ask naturally:
 - "Review this diff and tell me if it's ready to merge"
 - "Prepare a PR for what I just did"
 
-See [examples/](examples/) for sample output.
+To get the most out of it, paste the full output of `git diff` (or `git diff --staged`). See [examples/](examples/) for sample output.
 
 ## Repo layout
 
@@ -50,6 +57,10 @@ skills/pr-ready/
     pr-template.md              # PR description structure
 examples/                       # sample inputs and outputs
 ```
+
+## Status
+
+Early version, tested by hand on small and medium diffs. Feedback on bad or unhelpful output is the most useful contribution right now: open an issue with the diff, what the skill produced and what you expected.
 
 ## Contributing
 

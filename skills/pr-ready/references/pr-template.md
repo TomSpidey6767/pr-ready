@@ -36,3 +36,4 @@ Where to look closely, known limitations, follow-up work.
 - Lead with the user-visible effect, not the file list.
 - Include before/after output or a screenshot for behavior or UI changes.
 - Keep small PRs small: a typo fix does not need every section.
+- Leave checklist boxes unchecked unless you verified them. A checked box nobody verified is worse than an empty one.

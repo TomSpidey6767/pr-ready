@@ -21,7 +21,9 @@ Note for yourself, in one sentence each: what changed, why it changed, and what 
 
 Open with one line: **Ready**, **Ready after small fixes**, or **Not ready**, with the single most important reason. A maintainer wants to know where they stand before reading details.
 
-If the diff contains a Blocker, stop here after the findings and the fix. Write the commit message and PR description only for the corrected version, and say so. Do not write a polished commit for a change you would not ship.
+Be strict about missing reasons: if the change alters behavior and the diff does not show why, the verdict is **Not ready** until the author explains it.
+
+If the diff contains a Blocker, stop here after the findings and the fix. Write the commit message and PR description only for the corrected version, and say so. If the fix is simply to discard the change, write no commit or PR at all and say "nothing to commit". Do not write a polished commit for a change you would not ship.
 
 ### 3. Run a self code review
 
@@ -29,10 +31,10 @@ Review the diff the way a skeptical maintainer would. Use `references/review-che
 
 - **Blocker**: something that is certainly wrong in this diff: a bug, security hole, data loss, or broken output. It must be visible in the diff itself. If it depends on something you cannot see (other callers, other files), it is not a Blocker; list it as **Should fix** and say what to verify.
 - **Should fix**: missing tests, unhandled errors, confusing naming, leftover debug code, and risks that need verification.
-- **Design question**: a decision only the author can make (for example, what a function should return for empty input). State the options and the trade-off; do not pretend there is one right answer.
+- **Design question**: a decision only the author can make (for example, what a function should return for empty input). It must come from something in the diff, not from speculation about code you cannot see. State the options and the trade-off; do not pretend there is one right answer.
 - **Nit**: style or taste. Use sparingly.
 
-Report at most 5 findings, ordered by importance, and merge related ones into one. A long list hides the finding that matters. Cite file and line when the diff shows them; otherwise cite the content. If the diff has no real issues, write "No issues found" and stop: do not add speculative nits about code you cannot see.
+Report at most 5 findings, ordered by importance. Merge findings only when they are the same issue; do not bury a separate issue (such as missing tests) inside another finding. A long list hides the finding that matters. Cite file and line when the diff shows them; otherwise cite the content. If the diff has no real issues, write "No issues found" and stop: do not add speculative nits about code you cannot see.
 
 Also notice damage that looks accidental, such as escaped characters, unrelated formatting sweeps or changed line endings. Flag it and suggest discarding it.
 
@@ -44,7 +46,9 @@ Ask: would a user or contributor behave differently because of this change? If y
 
 Use `references/pr-template.md`, adapting to the repo's own template if one exists in `.github/`. Include what changed, why, how it was tested, and what to look at closely. Link issues with closing keywords (`Fixes #123`) only if the user gave you the number.
 
-If you recommend splitting the change, give one short commit message and one PR description per part, or describe only the first part and say the others follow.
+Write only what the diff supports. Do not state units, causes or motivations in the commit or PR that you cannot see; use a clearly marked placeholder such as `[REASON: fill in]` instead. Leave the PR checklist boxes unchecked unless you verified them yourself.
+
+If you recommend splitting the change, give one short commit message per part. For large or unrelated parts give one PR description per part; for small changes, one PR with separate commits is fine, and you should say so.
 
 ## Output format
 
